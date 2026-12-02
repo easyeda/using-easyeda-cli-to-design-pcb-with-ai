@@ -2,6 +2,9 @@
 
 # Using EasyEDA Pro CLI to Design a PCB with AI · 用 AI 调用嘉立创EDA专业版 CLI 设计 PCB
 
+> **Note:** This demo keeps the component and layer counts modest, but it already exercises the full EasyEDA Pro CLI workflow. To build a larger or denser board, simply change the requirements in your prompt — the same workflow scales.
+> **说明：** 这个 demo 的元件数量和层数不多，但已经跑通了嘉立创EDA专业版 CLI 的完整流程。想做更大、更密的板子，只需修改提示词里的需求，同一套流程同样适用。
+
 > One prompt, from schematic to manufacturing files. A step-by-step guide for first-time users.
 > This demo shows what an AI agent can produce by driving the EasyEDA Pro CLI: a complete PCB engineering workflow, from design to ordering.
 >
@@ -25,6 +28,7 @@
 | 7 | [Known issues](#en-known-issues) | [已知问题](#zh-known-issues) |
 | 8 | [Troubleshooting](#en-troubleshooting) | [常见问题](#zh-troubleshooting) |
 | 9 | [Reference board](#en-reference) | [对照工程](#zh-reference) |
+| 10 | [Demo video](#en-demo-video) | [演示视频](#zh-demo-video) |
 
 ---
 
@@ -185,6 +189,7 @@ To order: upload the Gerber zip, BOM, and pick-and-place file to JLCPCB, then co
 - **The CLI does not run SPICE simulation directly.** The current `easyeda-pro` CLI has no direct SPICE simulation command. Run simulation manually in the editor or with an external tool.
 - **EasyEDA Pro does not provide PCB electromagnetic or thermal simulation.** For EM or thermal analysis, export the design and use an external simulator such as KiPI.
 - **The simulations in the demo video are not automated CLI runs.** The circuit simulation and PCB simulation shown in the video were performed manually and demonstrate the result with KiPI; they are not produced by the CLI workflow.
+- **PCB 3D ray-tracing rendering is manual.** Open it in the EasyEDA Pro GUI; the CLI does not support exporting 3D ray-tracing images.
 
 <a id="en-troubleshooting"></a>
 ### 8. Troubleshooting
@@ -208,6 +213,29 @@ To order: upload the Gerber zip, BOM, and pick-and-place file to JLCPCB, then co
 - Outline: 3800 × 1950 mil (96.5 × 49.5 mm).
 
 No two agent runs are identical. Part count, placement, tracks, netlist, and BOM may differ; DRC 0 and an in-stock BOM are the bar.
+
+Photo of the assembled PCB after production:
+
+<!-- Paste the photo here after the board is produced -->
+
+<a id="en-demo-video"></a>
+### 10. Demo video
+
+Here is a general workflow for making a product intro video with AI; the example film is *This Board Was Never Touched by a Mouse* (an EasyEDA Pro CLI promo, 144 s, 1920×1080, 30 fps). Hand [video-prompt-en.md](video-prompt-en.md) (English version) to an AI coding assistant that can run shell commands (such as Claude Code), and it will follow the workflow — storyboard, real CLI operations, footage capture, Remotion compositing, music, and rendering — to produce a similar promo. The Chinese version is in [video-prompt.md](video-prompt.md).
+
+- **For humans**: fill in the project parameters in section 1, skim what you need to do in section 2, then send the starter prompt below to the AI.
+- **For the AI**: read section 3 (hard rules) first, then execute the stages in section 6. Each stage lists deliverables and acceptance criteria; stop at every "⏸" and wait for user confirmation.
+
+Starter prompt (copy to the AI):
+
+```text
+Read video-prompt-en.md in full and produce a promo video following its workflow. The project parameters are in section 1 (already filled in).
+Start with the environment check in section 6, stage 0, and report the results plus any questions you have about section 1 before starting. Stop at every "⏸" checkpoint and wait for my confirmation.
+```
+
+The AI agent will read this document automatically, install the tools, and start generating.
+
+<!-- Paste the published video iframe here -->
 
 ---
 
@@ -364,6 +392,7 @@ prompt-badge/
 - **CLI 目前不支持直接进行 SPICE 仿真。** 当前 `lceda-pro` CLI 没有直接执行 SPICE 仿真的命令。仿真需要在编辑器里手动完成，或配合外部工具。
 - **嘉立创EDA目前不支持 PCB 的电磁热仿真。** 需要做电磁或热分析时，请导出设计后使用外部仿真工具，例如 KiPI 等。
 - **演示视频里的仿真不是 CLI 自动完成的。** 视频中的电路仿真和 PCB 仿真为手动操作和使用 KiPI 的演示效果，不是 CLI 工作流自动生成的。
+- **PCB 3D 光追渲染需要手动打开。** 需要在嘉立创EDA客户端里手动打开 3D 光追预览；CLI 不支持直接输出 3D 光追图片。
 
 <a id="zh-troubleshooting"></a>
 ### 8. 常见问题
@@ -387,6 +416,29 @@ prompt-badge/
 - 外形：3800 × 1950 mil（96.5 × 49.5 mm）。
 
 Agent 每次的走法不会完全一样，器件数量、位置、走线、网表和 BOM 都可能有差别；以 DRC 清零和 BOM 有货为准。
+
+该 PCB 生产后的实物图：
+
+<!-- 板子生产后，把图片粘贴到这里 -->
+
+<a id="zh-demo-video"></a>
+### 10. 演示视频
+
+这里整理了一套用 AI 制作产品介绍视频的通用流程，示例片是《这块板，没有人碰过鼠标》（嘉立创EDA专业版 CLI 宣发片，144 秒，1920×1080，30 fps）。把 [video-prompt.md](video-prompt.md)（中文版）交给一个能跑命令行的 AI 编程助手（如 Claude Code），它会按流程完成分镜、真实 CLI 实操、画面采集、Remotion 合成、配乐和渲染，做出同类的宣传片。英文版见 [video-prompt-en.md](video-prompt-en.md)。
+
+- **给人看**：填好第 1 节的项目参数，看一眼第 2 节要你配合的事，再把下面的「起手提示词」发给 AI。
+- **给 AI 看**：第 3 节是硬规则，先读完；然后按第 6 节的阶段执行。每个阶段写了产物和验收标准，遇到「⏸」就停下来等用户确认。
+
+起手提示词（复制给 AI）：
+
+```text
+请完整阅读 video-prompt.md，按它的流程给我做一支宣发片。项目参数在第 1 节（我已填好）。
+先做第 6 节阶段 0 的环境探测，把结果和你对第 1 节的疑问一起告诉我，再开始。每个「⏸」检查点都停下来等我确认。
+```
+AI agent会自动读取这个文档，安装工具进行生成。
+
+
+<!-- 视频发布后，把 iframe 粘贴到这里 -->
 
 ---
 
