@@ -271,7 +271,7 @@ The AI agent will read this document automatically, install the tools, and start
 
 完整演示视频：
 
-<iframe src="//player.bilibili.com/player.html?isOutside=true&aid=117719986870721&bvid=BV1ihk6zaEys&cid=44121656880&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+[![演示视频](images/video.jpg)](https://www.bilibili.com/video/BV1ihk6zaEys/)
 
 
 <a id="zh-requirements"></a>
@@ -438,9 +438,9 @@ prompt-badge/
 
 Agent 每次的走法不会完全一样，器件数量、位置、走线、网表和 BOM 都可能有差别；以 DRC 清零和 BOM 有货为准。
 
-该 PCB 生产后的实物图：
 
-<!-- 板子生产后，把图片粘贴到这里 -->
+
+
 
 <a id="zh-demo-video"></a>
 ### 10. 演示视频
@@ -459,7 +459,7 @@ Agent 每次的走法不会完全一样，器件数量、位置、走线、网�
 AI agent会自动读取这个文档，安装工具进行生成。
 
 
-<!-- 视频发布后，把 iframe 粘贴到这里 -->
+
 
 ---
 
