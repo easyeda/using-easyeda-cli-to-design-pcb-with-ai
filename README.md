@@ -42,9 +42,19 @@ The board is a badge: a 32×8 red LED matrix driven by two HT16K33A controllers,
 
 `board/rev3-4layer/` is a reference project produced this way. Your run will not be byte-identical — placement and tracks vary — but the schematic, stack-up, outline, DRC result, and BOM requirements should match.
 
-The image below shows the board in EasyEDA Pro's PCB 3D ray-tracing preview:
+The image below shows this demo project in EasyEDA Pro's PCB 3D ray-tracing preview:
 
 <img src="images/3d-traytracing-board-overview.jpg" alt="Reference board" width="600">
+
+The images below show the assembled board:
+
+<img src="images/real-board-overview.jpg" alt="Assembled board" width="600">
+
+<img src="images/real-board-overview2.jpg" alt="Assembled board 2" width="600">
+
+Full demo video:
+
+<iframe src="//player.bilibili.com/player.html?isOutside=true&aid=117719986870721&bvid=BV1ihk6zaEys&cid=44121656880&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
 
 <a id="en-requirements"></a>
 ### 2. What you need
@@ -249,9 +259,20 @@ The AI agent will read this document automatically, install the tools, and start
 
 `board/rev3-4layer/` 是用这套流程生成的一份参考工程。你的结果不会和它逐字节相同——器件位置和走线会有差别——但原理图、叠层、外形、DRC 结果和 BOM 要求应当一致。
 
-下图是使用嘉立创EDA PCB 3D光追预览的效果： 
+下图是本案例项目使用嘉立创EDA PCB 3D光追预览的效果： 
 
 <img src="images/3d-traytracing-board-overview.jpg" alt="参考板" width="600">
+
+下图是本项目的实物效果图：
+
+<img src="images/real-board-overview.jpg" alt="实物图" width="600">
+
+<img src="images/real-board-overview2.jpg" alt="实物图2" width="600">
+
+完整演示视频：
+
+<iframe src="//player.bilibili.com/player.html?isOutside=true&aid=117719986870721&bvid=BV1ihk6zaEys&cid=44121656880&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+
 
 <a id="zh-requirements"></a>
 ### 2. 准备工作
